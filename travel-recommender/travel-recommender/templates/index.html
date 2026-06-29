@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel Destination Recommender</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <span class="logo">Try with - 🌍 TravelAI</span>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <h1>Find your perfect destination</h1>
+      <p>Tell us your travel vibe — our AI matches you with the best destinations using cosine similarity.</p>
+    </section>
+
+    <!-- Step 1: Vibes -->
+    <section class="card">
+      <div class="step-label"><span class="step-num">1</span> Choose your travel vibe <span class="req">(pick at least 3)</span></div>
+      <div class="vibe-grid" id="vibeGrid"></div>
+      <div class="selected-bar" id="selectedBar">
+        <span class="hint-text">No vibes selected yet</span>
+      </div>
+    </section>
+
+    <!-- Step 2: Budget -->
+    <section class="card">
+      <div class="step-label"><span class="step-num">2</span> Your budget per person</div>
+      <div class="slider-row">
+        <span class="slider-label">Low</span>
+        <input type="range" id="budgetSlider" min="1" max="5" value="3" step="1" oninput="updateBudget()"/>
+        <span class="slider-label">Luxury</span>
+        <span class="slider-val" id="budgetVal">Medium ($1000–2000)</span>
+      </div>
+    </section>
+
+    <!-- Step 3: Duration -->
+    <section class="card">
+      <div class="step-label"><span class="step-num">3</span> Trip duration</div>
+      <div class="dur-grid" id="durGrid"></div>
+    </section>
+
+    <!-- CTA -->
+    <button class="cta-btn" id="ctaBtn" disabled onclick="getRecommendations()">
+      ✈️ Find my destinations
+    </button>
+
+    <!-- Results -->
+    <section id="resultsSection" style="display:none">
+      <h2 class="results-heading">Your top matches</h2>
+      <div id="resultsList"></div>
+    </section>
+
+    <!-- Algo explainer -->
+    <section class="algo-box">
+      <h3>How the AI works</h3>
+      <div class="algo-steps">
+        <div class="algo-step">
+          <div class="algo-icon">📥</div>
+          <div class="algo-text"><strong>Ingestion</strong><br>Your vibes are mapped to a feature vector</div>
+        </div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step">
+          <div class="algo-icon">⚖️</div>
+          <div class="algo-text"><strong>TF-IDF</strong><br>Rare vibes get higher weights</div>
+        </div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step">
+          <div class="algo-icon">📐</div>
+          <div class="algo-text"><strong>Cosine Similarity</strong><br>Angle between your vector and each destination</div>
+        </div>
+        <div class="algo-arrow">→</div>
+        <div class="algo-step">
+          <div class="algo-icon">🏆</div>
+          <div class="algo-text"><strong>Top-5 Output</strong><br>Highest scoring destinations ranked</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Built with Content-Based Filtering · DecodeLabs Internship 2026
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
